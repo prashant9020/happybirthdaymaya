@@ -5,47 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday Maya 💖</title>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
 <style>
 body {
     margin: 0;
-    font-family: Arial;
     text-align: center;
+    font-family: Arial;
     background: linear-gradient(-45deg, #ffe6e6, #e6e6ff, #ffebf5);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
     overflow: hidden;
 }
 
-.container {
-    margin-top: 100px;
-}
-
 h1 {
-    font-size: 2.5rem;
+    margin-top: 40px;
     color: #ff69b4;
 }
 
-button {
-    padding: 15px 30px;
-    border: none;
-    border-radius: 30px;
-    background: #ff69b4;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-    margin-top: 20px;
+.cake {
+    width: 200px;
+    height: 150px;
+    margin: 50px auto;
+    background: #ffb6c1;
+    border-radius: 20px 20px 10px 10px;
+    position: relative;
 }
 
-.reason-card {
-    background: white;
-    margin: 20px auto;
-    padding: 20px;
-    width: 80%;
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    font-size: 18px;
+.cake::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    width: 160px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.knife {
+    width: 150px;
+    height: 10px;
+    background: silver;
+    position: absolute;
+    top: 200px;
+    left: -200px;
+    transform: rotate(20deg);
+}
+
+.message {
+    display: none;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translateY(-200px) scale(2);
+        opacity: 0;
+    }
 }
 
 @keyframes gradientBG {
@@ -58,40 +80,61 @@ button {
 
 <body>
 
-<div class="container">
-    <h1>Happy Birthday Maya 💖</h1>
-    <button onclick="showReason()">Click Me 💕</button>
-    <div id="content"></div>
-</div>
+<h1>Happy Birthday Maya 💖</h1>
+
+<div class="cake" onclick="cutCake()"></div>
+<div class="knife" id="knife"></div>
+
+<div id="messages"></div>
+
+<audio id="music" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
 
 <script>
-const reasons = [
+const messages = [
 "💖 You make my day better just by being there",
 "🌸 You are my cutiee patootie tottie frootie",
 "✨ Talking to you is my favorite part of the day",
-"💕 You deserve all the happiness in the world",
-"🥺 I feel lucky to have you in my life"
+"💕 You deserve all the happiness in the world"
 ];
 
 let index = 0;
 
-function showReason() {
-    if(index < reasons.length) {
+function cutCake() {
+    const knife = document.getElementById("knife");
+    
+    // play music
+    document.getElementById("music").play();
+
+    // knife animation
+    knife.style.transition = "1s";
+    knife.style.left = "50%";
+
+    // hearts explosion
+    for(let i=0;i<20;i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = "50%";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),1000);
+    }
+
+    setTimeout(showMessages, 800);
+}
+
+function showMessages() {
+    if(index < messages.length) {
         const div = document.createElement("div");
-        div.className = "reason-card";
-        div.innerText = reasons[index];
+        div.className = "message";
+        div.innerText = messages[index];
 
-        document.getElementById("content").appendChild(div);
-
-        gsap.from(div, {
-            opacity: 0,
-            y: 50,
-            duration: 0.5
-        });
+        document.getElementById("messages").appendChild(div);
+        div.style.display = "block";
 
         index++;
-    } else {
-        alert("Happy Birthday Maya 💖 🎂");
+        setTimeout(showMessages, 1000);
     }
 }
 </script>
