@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maya 💖</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(-45deg, #ffe6e6, #e6e6ff, #ffebf5);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #ff69b4;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff69b4;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.reason-card {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-size: 18px;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Birthday Maya 💖</h1>
+    <button onclick="showReason()">Click Me 💕</button>
+    <div id="content"></div>
+</div>
+
+<script>
+const reasons = [
+"💖 You make my day better just by being there",
+"🌸 You are my cutiee patootie tottie frootie",
+"✨ Talking to you is my favorite part of the day",
+"💕 You deserve all the happiness in the world",
+"🥺 I feel lucky to have you in my life"
+];
+
+let index = 0;
+
+function showReason() {
+    if(index < reasons.length) {
+        const div = document.createElement("div");
+        div.className = "reason-card";
+        div.innerText = reasons[index];
+
+        document.getElementById("content").appendChild(div);
+
+        gsap.from(div, {
+            opacity: 0,
+            y: 50,
+            duration: 0.5
+        });
+
+        index++;
+    } else {
+        alert("Happy Birthday Maya 💖 🎂");
+    }
+}
+</script>
+
+</body>
+</html>
